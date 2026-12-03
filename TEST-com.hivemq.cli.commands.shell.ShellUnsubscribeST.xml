@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.hivemq.cli.commands.shell.ShellUnsubscribeST" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-02T12:12:08.399Z" hostname="runnervm3lb7s" time="17.38">
+<testsuite name="com.hivemq.cli.commands.shell.ShellUnsubscribeST" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-03T16:21:45.849Z" hostname="runnervm5g69j" time="15.026">
   <properties/>
-  <testcase name="test_UnsubscribeWhileNotConnected()" classname="com.hivemq.cli.commands.shell.ShellUnsubscribeST" time="1.012"/>
-  <testcase name="[1] '3'" classname="com.hivemq.cli.commands.shell.ShellUnsubscribeST" time="2.324"/>
-  <testcase name="[2] '5'" classname="com.hivemq.cli.commands.shell.ShellUnsubscribeST" time="2.316"/>
-  <testcase name="[1] '3'" classname="com.hivemq.cli.commands.shell.ShellUnsubscribeST" time="1.817"/>
-  <testcase name="[2] '5'" classname="com.hivemq.cli.commands.shell.ShellUnsubscribeST" time="2.015"/>
-  <testcase name="[1] '3'" classname="com.hivemq.cli.commands.shell.ShellUnsubscribeST" time="1.817"/>
-  <testcase name="[2] '5'" classname="com.hivemq.cli.commands.shell.ShellUnsubscribeST" time="1.92"/>
-  <testcase name="[1] '3'" classname="com.hivemq.cli.commands.shell.ShellUnsubscribeST" time="2.017"/>
-  <testcase name="[2] '5'" classname="com.hivemq.cli.commands.shell.ShellUnsubscribeST" time="1.919"/>
+  <testcase name="test_UnsubscribeWhileNotConnected()" classname="com.hivemq.cli.commands.shell.ShellUnsubscribeST" time="0.913"/>
+  <testcase name="[1] '3'" classname="com.hivemq.cli.commands.shell.ShellUnsubscribeST" time="2.015"/>
+  <testcase name="[2] '5'" classname="com.hivemq.cli.commands.shell.ShellUnsubscribeST" time="2.014"/>
+  <testcase name="[1] '3'" classname="com.hivemq.cli.commands.shell.ShellUnsubscribeST" time="1.612"/>
+  <testcase name="[2] '5'" classname="com.hivemq.cli.commands.shell.ShellUnsubscribeST" time="1.618"/>
+  <testcase name="[1] '3'" classname="com.hivemq.cli.commands.shell.ShellUnsubscribeST" time="1.615"/>
+  <testcase name="[2] '5'" classname="com.hivemq.cli.commands.shell.ShellUnsubscribeST" time="1.614"/>
+  <testcase name="[1] '3'" classname="com.hivemq.cli.commands.shell.ShellUnsubscribeST" time="1.813"/>
+  <testcase name="[2] '5'" classname="com.hivemq.cli.commands.shell.ShellUnsubscribeST" time="1.616"/>
 </testsuite>
