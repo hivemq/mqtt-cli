@@ -350,6 +350,9 @@ spotless {
     }
 }
 
+// the file name of the shaded jar, under which the zips, the packages and the image ship the CLI
+val shippedJarName = "${project.name}-${project.version}.jar"
+
 hivemqLicense {
     projectName.set("MQTT CLI")
     thirdPartyLicenseDirectory.set(layout.projectDirectory.dir("src/distribution/third-party-licenses"))
@@ -367,6 +370,11 @@ hivemqLicense {
             "org.jline:jline-terminal" to "BSD-3-Clause",
         )
     )
+    // the shaded jar's name, which the image also gives the plain jar it ships
+    sbomArtifactFileName.set(shippedJarName)
+    // the CLI's own license, written on the SBOM's top-level component
+    sbomLicenseName.set("Apache-2.0")
+    sbomLicenseUrl.set("https://www.apache.org/licenses/LICENSE-2.0")
 }
 
 forbiddenApis {
@@ -498,6 +506,10 @@ val buildBrewZip by tasks.registering(Zip::class) {
     from("LICENSE") {
         into("licenses")
     }
+    // the SBOM of the shaded jar
+    from(tasks.generateSbom) {
+        into("sbom")
+    }
 }
 
 val buildBrewFormula by tasks.registering {
@@ -556,6 +568,10 @@ ospackage {
     from("LICENSE", closureOf<CopySpec> {
         into("licenses")
         CopySpecEnhancement.fileType(this, Directive.LICENSE)
+    })
+    // the SBOM of the shaded jar
+    from(tasks.generateSbom, closureOf<CopySpec> {
+        into("sbom")
     })
 
     link("/usr/bin/mqtt", "$destinationPath/mqtt", 0b111_101_101)
@@ -617,6 +633,10 @@ val buildWindowsZip by tasks.registering(Zip::class) {
     }
     from(tasks.createExe.map { it.dest })
     from("LICENSE")
+    // the SBOM of the shaded jar inside the executable
+    from(tasks.generateSbom) {
+        into("sbom")
+    }
 }
 
 // ******************** packages ********************
@@ -629,7 +649,7 @@ val buildPackages by tasks.registering {
 
 githubRelease {
     token(System.getenv("githubToken"))
-    releaseAssets(tasks.shadowJar, buildBrewZip, buildDebianPackage, buildRpmPackage, buildWindowsZip)
+    releaseAssets(tasks.shadowJar, tasks.generateSbom, buildBrewZip, buildDebianPackage, buildRpmPackage, buildWindowsZip)
     allowUploadToExisting = true
 }
 
@@ -684,7 +704,7 @@ oci {
                 contents {
                     into("app/classpath") {
                         from(tasks.jar)
-                        rename(".*", "${project.name}-${project.version}.jar")
+                        rename(".*", shippedJarName)
                     }
                 }
             }
@@ -692,6 +712,10 @@ oci {
                 contents {
                     into("app") {
                         from("src/distribution")
+                    }
+                    // the SBOM of the jar, which the image ships under the shaded jar's name
+                    into("app/sbom") {
+                        from(tasks.generateSbom)
                     }
                 }
             }
@@ -707,6 +731,8 @@ distributions.shadow {
     distributionBaseName = "mqtt-cli"
     contents {
         from("README.txt")
+        // the SBOM of the shaded jar, in the zip and so in the HiveMQ distribution built from it
+        from(tasks.generateSbom) { into("sbom") }
     }
 }
 
