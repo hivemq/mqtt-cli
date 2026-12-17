@@ -14,6 +14,8 @@ MQTT CLI uses the following third party libraries:
  com.google.guava:listenablefuture                                          | 9999.0-empty-to-avoid-conflict-with-guava | Apache-2.0    | https://spdx.org/licenses/Apache-2.0.html
  com.google.j2objc:j2objc-annotations                                       | 3.1                                       | Apache-2.0    | https://spdx.org/licenses/Apache-2.0.html
  com.hivemq:hivemq-mqtt-client                                              | 1.4.2                                     | Apache-2.0    | https://spdx.org/licenses/Apache-2.0.html
+ com.hivemq:hivemq-mqtt-client-epoll                                        | 1.4.2                                     | Apache-2.0    | https://spdx.org/licenses/Apache-2.0.html
+ com.hivemq:hivemq-mqtt-client-websocket                                    | 1.4.2                                     | Apache-2.0    | https://spdx.org/licenses/Apache-2.0.html
  com.opencsv:opencsv                                                        | 5.12.0                                    | Apache-2.0    | https://spdx.org/licenses/Apache-2.0.html
  com.squareup.okhttp3:logging-interceptor                                   | 5.5.1                                     | Apache-2.0    | https://spdx.org/licenses/Apache-2.0.html
  com.squareup.okhttp3:okhttp                                                | 5.5.1                                     | Apache-2.0    | https://spdx.org/licenses/Apache-2.0.html
